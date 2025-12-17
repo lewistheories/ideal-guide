@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vocabulary Memorization App - Version 2</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Firebase SDKs (compat for namespaced API used in app.js) -->
+    <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-firestore-compat.js"></script>
+        <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-storage-compat.js"></script>
+</head>
+<body>
+    <div id="app">
+            <div id="network-banner" class="network-banner hidden" role="status" aria-live="polite">You are offline — some features are unavailable.</div>
+            <button id="global-back" class="btn ghost back-btn hidden" aria-hidden="true" title="Go back">← Back</button>
+        <!-- Login Page for Teacher -->
+        <div id="teacher-login" class="page">
+            <div class="auth-card">
+                <h1 class="brand">VocabMaster — Teacher Login</h1>
+                <p class="muted">Enter your teacher account to manage students, words, and uploads.</p>
+                <input type="email" id="teacher-email" placeholder="Email" autocomplete="username">
+                <input type="password" id="teacher-password" placeholder="Password" autocomplete="current-password">
+                <div class="auth-actions">
+                    <button id="teacher-signin-btn" class="btn primary">Sign In</button>
+                </div>
+                <p id="login-error" class="error-text"></p>
+            </div>
+        </div>
+
+        <!-- Teacher Dashboard (Tabs) -->
+        <div id="teacher-dashboard" class="page hidden">
+            <header class="dashboard-header">
+                <div>
+                    <h1>Teacher Dashboard</h1>
+                    <p class="muted">Manage students, words, uploads, and view the leaderboard.</p>
+                </div>
+                <div class="header-actions">
+                    <button class="btn ghost" onclick="logout()">Logout</button>
+                </div>
+            </header>
+
+            <nav class="tabs" role="tablist" aria-label="Teacher dashboard tabs">
+                <button id="tabbtn-overview" class="tab-btn active" role="tab" aria-selected="true" aria-controls="tab-overview" data-tab="overview" onclick="showTeacherTab('overview')">Overview</button>
+                <button id="tabbtn-students" class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-students" data-tab="students" onclick="showTeacherTab('students')">Students</button>
+                <button id="tabbtn-uploads" class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-uploads" data-tab="uploads" onclick="showTeacherTab('uploads')">Uploads</button>
+                <button id="tabbtn-leaderboard" class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-leaderboard" data-tab="leaderboard" onclick="showTeacherTab('leaderboard')">Leaderboard</button>
+                <button id="tabbtn-results" class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-results" data-tab="results" onclick="showTeacherTab('results')">Results</button>
+            </nav>
+
+            <section id="tab-overview" class="tab-panel" role="tabpanel" aria-labelledby="tabbtn-overview">
+                <h2>Quick Actions</h2>
+                <div class="quick-actions">
+                    <div class="card small">
+                        <h3>Add Student</h3>
+                        <input type="text" id="student-name" placeholder="Student Real Name">
+                        <button class="btn" onclick="addStudent()">Add</button>
+                    </div>
+                    <div class="card small">
+                        <h3>Pending Uploads</h3>
+                        <p id="pending-uploads">No uploads yet</p>
+                    </div>
+                    <div class="card small">
+                        <h3>Leaderboard Snapshot</h3>
+                        <ul id="overview-leaderboard"></ul>
+                    </div>
+                </div>
+            </section>
+
+            <section id="tab-students" class="tab-panel hidden" role="tabpanel" aria-labelledby="tabbtn-students">
+                <h2>Students</h2>
+                <div id="students-grid" class="grid"></div>
+            </section>
+
+            <section id="tab-uploads" class="tab-panel hidden" role="tabpanel" aria-labelledby="tabbtn-uploads">
+                <h2>Choose File (Teachers Only)</h2>
+                <p class="muted">Upload images (avatars) or text files (word lists). Files are stored with each upload record.</p>
+                <div class="upload-area card">
+                    <label for="teacher-file-input">Choose file</label>
+                    <input type="file" id="teacher-file-input" accept="image/*,.txt,.csv">
+                    <input type="text" id="upload-title" placeholder="Title/Description">
+                    <button class="btn" onclick="teacherUploadFile()">Upload File</button>
+                    <p id="upload-status" class="muted"></p>
+                </div>
+                <h3>Recent Uploads</h3>
+                <ul id="uploads-list"></ul>
+            </section>
+
+            <section id="tab-leaderboard" class="tab-panel hidden" role="tabpanel" aria-labelledby="tabbtn-leaderboard">
+                <h2>Full Leaderboard</h2>
+                <ul id="teacher-leaderboard" class="leaderboard"></ul>
+            </section>
+                <section id="tab-results" class="tab-panel hidden" role="tabpanel" aria-labelledby="tabbtn-results">
+                    <h2>Answer History (Results)</h2>
+                    <p class="muted">View students' answers across game sessions. Teachers may remove entries.</p>
+                    <div class="card">
+                        <label for="results-student-filter">Filter by student</label>
+                        <input id="results-student-filter" placeholder="Filter name..." oninput="renderResultsList()">
+                    </div>
+                    <div id="results-list" class="results-list"></div>
+                </section>
+        </div>
+
+        <!-- Edit Student Modal (Teacher-only) -->
+        <div id="edit-student-modal" class="modal hidden">
+            <h2>Edit Student — <span id="edit-student-name"></span></h2>
+                <div class="card">
+                <label for="edit-avatar-url">Avatar URL (optional)</label>
+                <input type="text" id="edit-avatar-url" placeholder="https://...">
+                <label for="edit-avatar-file">Or upload avatar image</label>
+                <input type="file" id="edit-avatar-file" accept="image/*">
+                <div id="avatar-preview-wrap"><img id="avatar-preview" class="avatar" src="" alt="avatar preview"></div>
+                <label for="edit-words">Words (one per line)</label>
+                <textarea id="edit-words" placeholder="Enter words, one per line"></textarea>
+                <label for="words-upload">Upload words file (text or csv)</label>
+                <input type="file" id="words-upload" accept=".txt,.csv">
+                <div class="modal-actions">
+                    <button class="btn secondary" onclick="closeModal()">Close</button>
+                    <button class="btn" onclick="saveStudentEdits()">Save</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Student Start Page -->
+        <div id="student-start" class="page hidden">
+            <div class="card centered-card">
+                <h1>Ready to Play?</h1>
+                <p class="muted">Enter your name and tap Start. No login required.</p>
+                <input type="text" id="student-input-name" placeholder="Enter Your Name" list="student-names">
+                <datalist id="student-names"></datalist>
+                <div class="student-start-actions">
+                    <button class="btn" onclick="startGame()">Start</button>
+                    <button class="btn ghost" onclick="showPage('student-profile')">My Profile</button>
+                </div>
+                <p id="student-error" class="error-text"></p>
+            </div>
+        </div>
+
+        <!-- Student Profile (view-only for students) -->
+        <div id="student-profile" class="page hidden">
+            <div class="card centered-card">
+                <img id="profile-avatar" class="avatar" src="" alt="student avatar">
+                <h2 id="profile-name"></h2>
+                <p id="profile-score" class="muted"></p>
+                <p id="profile-words-count" class="muted"></p>
+                <div class="profile-actions">
+                    <button class="btn" onclick="startGameFromProfile()">Start Game</button>
+                    <button class="btn ghost" onclick="backToStart()">Back</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Game Page -->
+            <!-- Game Page (redesigned) -->
+            <div id="game-page" class="page hidden" aria-live="polite">
+                <div class="game-header">
+                    <button class="btn ghost" onclick="backToStart()" aria-label="Back">← Back</button>
+                    <h1>Vocabulary Game</h1>
+                    <div></div>
+                </div>
+                <div class="game-card card">
+                    <div class="game-top">
+                        <div class="mascot" aria-hidden="true">🧸</div>
+                        <div id="game-clue" class="game-clue" aria-hidden="true"></div>
+                    </div>
+                    <div class="game-top" style="margin:10px 0;">
+                        <button id="play-audio-btn" class="btn audio-btn play-circle" onclick="playAudio()" aria-label="Play word pronunciation">🔊</button>
+                        <div class="play-hint muted">Tap the speaker to hear the word</div>
+                    </div>
+                    <div id="choices" class="game-choices" role="list" aria-label="Answer choices"></div>
+                    <div id="feedback" class="game-feedback" aria-live="polite"></div>
+                    <div class="game-bottom">
+                        <progress id="progress-bar" value="0" max="100" class="game-progress" aria-valuemin="0" aria-valuemax="100"></progress>
+                        <button class="btn secondary" onclick="endGame()">End Game</button>
+                    </div>
+                </div>
+            </div>
+
+        <!-- Student Results Page -->
+        <div id="student-results" class="page hidden">
+            <h1>Your Results</h1>
+            <p id="personal-score"></p>
+            <h2>Anonymous Leaderboard</h2>
+            <ul id="anon-leaderboard"></ul>
+            <button onclick="backToStart()">Back</button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

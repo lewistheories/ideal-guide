@@ -1,0 +1,156 @@
+[debug] [2025-12-17T14:26:12.464Z] ----------------------------------------------------------------------
+[debug] [2025-12-17T14:26:12.466Z] Command:       C:\Program Files\nodejs\node.exe C:\Users\Lewis\AppData\Roaming\npm\node_modules\firebase-tools\lib\bin\firebase.js init
+[debug] [2025-12-17T14:26:12.466Z] CLI Version:   15.0.0
+[debug] [2025-12-17T14:26:12.466Z] Platform:      win32
+[debug] [2025-12-17T14:26:12.467Z] Node Version:  v24.11.1
+[debug] [2025-12-17T14:26:12.467Z] Time:          Wed Dec 17 2025 06:26:12 GMT-0800 (Pacific Standard Time)
+[debug] [2025-12-17T14:26:12.467Z] ----------------------------------------------------------------------
+[debug] 
+[info] 
+     ######## #### ########  ######## ########     ###     ######  ########
+     ##        ##  ##     ## ##       ##     ##  ##   ##  ##       ##
+     ######    ##  ########  ######   ########  #########  ######  ######
+     ##        ##  ##    ##  ##       ##     ## ##     ##       ## ##
+     ##       #### ##     ## ######## ########  ##     ##  ######  ########
+
+You're about to initialize a Firebase project in this directory:
+
+  C:\Users\Lewis\Desktop\Student's web
+
+Before we get started, keep in mind:
+
+  * You are initializing within an existing Firebase project directory
+
+[debug] [2025-12-17T14:27:48.394Z] ExitPromptError: User force closed the prompt with SIGINT
+    at Interface.sigint (C:\Users\Lewis\AppData\Roaming\npm\node_modules\firebase-tools\node_modules\@inquirer\core\dist\commonjs\lib\create-prompt.js:101:37)
+    at Interface.emit (node:events:508:28)
+    at [_ttyWrite] [as _ttyWrite] (node:internal/readline/interface:1317:18)
+    at ReadStream.onkeypress (node:internal/readline/interface:284:20)
+    at ReadStream.emit (node:events:520:35)
+    at emitKeys (node:internal/readline/utils:371:14)
+    at emitKeys.next (<anonymous>)
+    at ReadStream.onData (node:internal/readline/emitKeypressEvents:64:36)
+    at ReadStream.emit (node:events:508:28)
+    at addChunk (node:internal/streams/readable:559:12)
+[error] 
+[error] Error: An unexpected error has occurred.
+[debug] [2025-12-17T14:27:53.764Z] ----------------------------------------------------------------------
+[debug] [2025-12-17T14:27:53.767Z] Command:       C:\Program Files\nodejs\node.exe C:\Users\Lewis\AppData\Roaming\npm\node_modules\firebase-tools\lib\bin\firebase.js init
+[debug] [2025-12-17T14:27:53.767Z] CLI Version:   15.0.0
+[debug] [2025-12-17T14:27:53.767Z] Platform:      win32
+[debug] [2025-12-17T14:27:53.767Z] Node Version:  v24.11.1
+[debug] [2025-12-17T14:27:53.767Z] Time:          Wed Dec 17 2025 06:27:53 GMT-0800 (Pacific Standard Time)
+[debug] [2025-12-17T14:27:53.767Z] ----------------------------------------------------------------------
+[debug] 
+[info] 
+     ######## #### ########  ######## ########     ###     ######  ########
+     ##        ##  ##     ## ##       ##     ##  ##   ##  ##       ##
+     ######    ##  ########  ######   ########  #########  ######  ######
+     ##        ##  ##    ##  ##       ##     ## ##     ##       ## ##
+     ##       #### ##     ## ######## ########  ##     ##  ######  ########
+
+You're about to initialize a Firebase project in this directory:
+
+  C:\Users\Lewis\Desktop\Student's web
+
+Before we get started, keep in mind:
+
+  * You are initializing within an existing Firebase project directory
+
+[info] 
+=== Project Setup
+[info] 
+[info] First, let's associate this project directory with a Firebase project.
+[info] You can create multiple project aliases by running firebase use --add, 
+[info] 
+[debug] [2025-12-17T14:28:25.030Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform"]
+[debug] [2025-12-17T14:28:25.031Z] > authorizing via signed-in user (alesalen24@gmail.com)
+[debug] [2025-12-17T14:28:25.032Z] Checked if tokens are valid: true, expires at: 1765985087422
+[debug] [2025-12-17T14:28:25.032Z] Checked if tokens are valid: true, expires at: 1765985087422
+[debug] [2025-12-17T14:28:25.033Z] >>> [apiv2][query] GET https://firebase.googleapis.com/v1beta1/projects/student-s-web-1b98f [none]
+[debug] [2025-12-17T14:28:26.186Z] <<< [apiv2][status] GET https://firebase.googleapis.com/v1beta1/projects/student-s-web-1b98f 403
+[debug] [2025-12-17T14:28:26.186Z] <<< [apiv2][body] GET https://firebase.googleapis.com/v1beta1/projects/student-s-web-1b98f {"error":{"code":403,"message":"The caller does not have permission","status":"PERMISSION_DENIED"}}
+[debug] [2025-12-17T14:28:26.186Z] Request to https://firebase.googleapis.com/v1beta1/projects/student-s-web-1b98f had HTTP Error: 403, The caller does not have permission
+[debug] [2025-12-17T14:28:26.709Z] FirebaseError: Request to https://firebase.googleapis.com/v1beta1/projects/student-s-web-1b98f had HTTP Error: 403, The caller does not have permission
+    at responseToError (C:\Users\Lewis\AppData\Roaming\npm\node_modules\firebase-tools\lib\responseToError.js:53:12)
+    at RetryOperation._fn (C:\Users\Lewis\AppData\Roaming\npm\node_modules\firebase-tools\lib\apiv2.js:322:77)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+[error] 
+[error] Error: Failed to get Firebase project student-s-web-1b98f. Please make sure the project exists and your account has permission to access it.
+[debug] [2025-12-17T14:35:29.148Z] ----------------------------------------------------------------------
+[debug] [2025-12-17T14:35:29.151Z] Command:       C:\Program Files\nodejs\node.exe C:\Users\Lewis\AppData\Roaming\npm\node_modules\firebase-tools\lib\bin\firebase.js deploy
+[debug] [2025-12-17T14:35:29.151Z] CLI Version:   15.0.0
+[debug] [2025-12-17T14:35:29.151Z] Platform:      win32
+[debug] [2025-12-17T14:35:29.151Z] Node Version:  v24.11.1
+[debug] [2025-12-17T14:35:29.151Z] Time:          Wed Dec 17 2025 06:35:29 GMT-0800 (Pacific Standard Time)
+[debug] [2025-12-17T14:35:29.151Z] ----------------------------------------------------------------------
+[debug] 
+[debug] [2025-12-17T14:35:32.442Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform"]
+[debug] [2025-12-17T14:35:32.443Z] > authorizing via signed-in user (alesalen24@gmail.com)
+[debug] [2025-12-17T14:35:32.443Z] [iam] checking project student-s-web-1b98f for permissions ["firebase.projects.get","firebasehosting.sites.update"]
+[debug] [2025-12-17T14:35:32.444Z] Checked if tokens are valid: true, expires at: 1765985087422
+[debug] [2025-12-17T14:35:32.444Z] Checked if tokens are valid: true, expires at: 1765985087422
+[debug] [2025-12-17T14:35:32.445Z] >>> [apiv2][query] POST https://cloudresourcemanager.googleapis.com/v1/projects/student-s-web-1b98f:testIamPermissions [none]
+[debug] [2025-12-17T14:35:32.445Z] >>> [apiv2][(partial)header] POST https://cloudresourcemanager.googleapis.com/v1/projects/student-s-web-1b98f:testIamPermissions x-goog-quota-user=projects/student-s-web-1b98f
+[debug] [2025-12-17T14:35:32.445Z] >>> [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/student-s-web-1b98f:testIamPermissions {"permissions":["firebase.projects.get","firebasehosting.sites.update"]}
+[debug] [2025-12-17T14:35:34.853Z] <<< [apiv2][status] POST https://cloudresourcemanager.googleapis.com/v1/projects/student-s-web-1b98f:testIamPermissions 200
+[debug] [2025-12-17T14:35:34.853Z] <<< [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/student-s-web-1b98f:testIamPermissions {}
+[debug] [2025-12-17T14:35:34.853Z] [iam] error while checking permissions, command may fail: Authorization failed. This account is missing the following required permissions on project student-s-web-1b98f:
+
+  firebase.projects.get
+  firebasehosting.sites.update
+[debug] [2025-12-17T14:35:34.854Z] Checked if tokens are valid: true, expires at: 1765985087422
+[debug] [2025-12-17T14:35:34.854Z] Checked if tokens are valid: true, expires at: 1765985087422
+[debug] [2025-12-17T14:35:34.854Z] >>> [apiv2][query] GET https://firebase.googleapis.com/v1beta1/projects/student-s-web-1b98f [none]
+[debug] [2025-12-17T14:35:35.803Z] <<< [apiv2][status] GET https://firebase.googleapis.com/v1beta1/projects/student-s-web-1b98f 403
+[debug] [2025-12-17T14:35:35.803Z] <<< [apiv2][body] GET https://firebase.googleapis.com/v1beta1/projects/student-s-web-1b98f {"error":{"code":403,"message":"The caller does not have permission","status":"PERMISSION_DENIED"}}
+[debug] [2025-12-17T14:35:35.804Z] Request to https://firebase.googleapis.com/v1beta1/projects/student-s-web-1b98f had HTTP Error: 403, The caller does not have permission
+[debug] [2025-12-17T14:35:36.387Z] FirebaseError: Request to https://firebase.googleapis.com/v1beta1/projects/student-s-web-1b98f had HTTP Error: 403, The caller does not have permission
+    at responseToError (C:\Users\Lewis\AppData\Roaming\npm\node_modules\firebase-tools\lib\responseToError.js:53:12)
+    at RetryOperation._fn (C:\Users\Lewis\AppData\Roaming\npm\node_modules\firebase-tools\lib\apiv2.js:322:77)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+[error] 
+[error] Error: Failed to get Firebase project student-s-web-1b98f. Please make sure the project exists and your account has permission to access it.
+[debug] [2025-12-17T14:35:50.836Z] ----------------------------------------------------------------------
+[debug] [2025-12-17T14:35:50.838Z] Command:       C:\Program Files\nodejs\node.exe C:\Users\Lewis\AppData\Roaming\npm\node_modules\firebase-tools\lib\bin\firebase.js init
+[debug] [2025-12-17T14:35:50.838Z] CLI Version:   15.0.0
+[debug] [2025-12-17T14:35:50.838Z] Platform:      win32
+[debug] [2025-12-17T14:35:50.839Z] Node Version:  v24.11.1
+[debug] [2025-12-17T14:35:50.839Z] Time:          Wed Dec 17 2025 06:35:50 GMT-0800 (Pacific Standard Time)
+[debug] [2025-12-17T14:35:50.839Z] ----------------------------------------------------------------------
+[debug] 
+[info] 
+     ######## #### ########  ######## ########     ###     ######  ########
+     ##        ##  ##     ## ##       ##     ##  ##   ##  ##       ##
+     ######    ##  ########  ######   ########  #########  ######  ######
+     ##        ##  ##    ##  ##       ##     ## ##     ##       ## ##
+     ##       #### ##     ## ######## ########  ##     ##  ######  ########
+
+You're about to initialize a Firebase project in this directory:
+
+  C:\Users\Lewis\Desktop\Student's web
+
+Before we get started, keep in mind:
+
+  * You are initializing within an existing Firebase project directory
+
+[info] 
+=== Project Setup
+[info] 
+[info] First, let's associate this project directory with a Firebase project.
+[info] You can create multiple project aliases by running firebase use --add, 
+[info] 
+[debug] [2025-12-17T14:36:04.543Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform"]
+[debug] [2025-12-17T14:36:04.543Z] > authorizing via signed-in user (alesalen24@gmail.com)
+[debug] [2025-12-17T14:36:04.544Z] Checked if tokens are valid: true, expires at: 1765985087422
+[debug] [2025-12-17T14:36:04.544Z] Checked if tokens are valid: true, expires at: 1765985087422
+[debug] [2025-12-17T14:36:04.545Z] >>> [apiv2][query] GET https://firebase.googleapis.com/v1beta1/projects/student-s-web-1b98f [none]
+[debug] [2025-12-17T14:36:05.507Z] <<< [apiv2][status] GET https://firebase.googleapis.com/v1beta1/projects/student-s-web-1b98f 403
+[debug] [2025-12-17T14:36:05.507Z] <<< [apiv2][body] GET https://firebase.googleapis.com/v1beta1/projects/student-s-web-1b98f {"error":{"code":403,"message":"The caller does not have permission","status":"PERMISSION_DENIED"}}
+[debug] [2025-12-17T14:36:05.508Z] Request to https://firebase.googleapis.com/v1beta1/projects/student-s-web-1b98f had HTTP Error: 403, The caller does not have permission
+[debug] [2025-12-17T14:36:06.065Z] FirebaseError: Request to https://firebase.googleapis.com/v1beta1/projects/student-s-web-1b98f had HTTP Error: 403, The caller does not have permission
+    at responseToError (C:\Users\Lewis\AppData\Roaming\npm\node_modules\firebase-tools\lib\responseToError.js:53:12)
+    at RetryOperation._fn (C:\Users\Lewis\AppData\Roaming\npm\node_modules\firebase-tools\lib\apiv2.js:322:77)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+[error] 
+[error] Error: Failed to get Firebase project student-s-web-1b98f. Please make sure the project exists and your account has permission to access it.
